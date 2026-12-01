@@ -1,0 +1,9 @@
+rootProject.name = 'anvix-platform'
+
+include 'anvix-common'
+include 'anvix-control-plane'
+include 'anvix-connectors'
+include 'anvix-schema-registry'
+include 'anvix-clickhouse'
+include 'anvix-monitoring'
+include 'anvix-security'

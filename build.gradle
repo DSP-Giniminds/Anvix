@@ -1,0 +1,40 @@
+plugins {
+    id 'base'
+    id 'org.springframework.boot' version '3.5.16' apply false
+}
+
+allprojects {
+    group = 'com.anvix'
+    version = '1.0.0-SNAPSHOT'
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+subprojects {
+    apply plugin: 'java-library'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(17)
+        }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 17
+        options.encoding = 'UTF-8'
+    }
+}
+
+tasks.register('buildKafkaDistribution', Exec) {
+    group = 'build'
+    description = 'Build the ANVIX Kafka distribution'
+
+    workingDir = file('kafka-4.3.1-src')
+    commandLine './gradlew', 'releaseTarGz', '--no-daemon'
+}
+
+tasks.named('build') {
+    dependsOn 'buildKafkaDistribution'
+}

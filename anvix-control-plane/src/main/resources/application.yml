@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: anvix-control-plane
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+info:
+  app:
+    name: ANVIX Control Plane
+    version: 1.0.0
